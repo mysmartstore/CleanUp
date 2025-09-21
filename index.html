@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Clean Up© — Promo siempre debajo</title>
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #ffffff;
+      --accent: #000000;
+      --muted: #444444;
+      --glass: rgba(0,0,0,0.04);
+      --shadow-strong: 0 14px 40px rgba(0,0,0,0.06);
+      --shadow-soft: 0 8px 18px rgba(0,0,0,0.04);
+      --border: rgba(0,0,0,0.06);
+      --logo-text: #ffffff;
+      --map-grad-from: #ffffff;
+      --map-grad-to: #f6f6f6;
+      --transition: 220ms ease;
+      font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .dark{
+      --bg: #071226;
+      --card: #0b1220;
+      --accent: #00d4a6;
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --shadow-strong: 0 14px 40px rgba(0,0,0,0.6);
+      --shadow-soft: 0 8px 18px rgba(0,0,0,0.45);
+      --border: rgba(255,255,255,0.04);
+      --logo-text: #012023;
+      --map-grad-from: #0b2a36;
+      --map-grad-to: #06202a;
+      --transition: 220ms ease;
+    }
+
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--accent);transition:background var(--transition), color var(--transition)}
+    .wrap{max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:12px;gap:10px;transition:all var(--transition);position:relative}
+    header{display:flex;align-items:center;gap:8px}
+    .brand{display:flex;flex-direction:column}
+    .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:var(--logo-text);font-weight:800;transition:background var(--transition), color var(--transition)}
+    .title{font-size:16px;margin:0}
+    .subtitle{font-size:12px;color:var(--muted);margin:0;transition:color var(--transition)}
+
+    .topbar{display:flex;align-items:center;gap:8px}
+    .search{
+      flex:1;background:var(--card);padding:10px;border-radius:12px;display:flex;gap:8px;align-items:center;
+      box-shadow:var(--shadow-strong);border:1px solid var(--border);transition:background var(--transition), border var(--transition);
+    }
+    .search input{background:transparent;border:none;color:var(--accent);font-size:14px;outline:none;width:100%}
+    .search input::placeholder{color:var(--muted)}
+    .hamb{width:40px;height:40px;border-radius:10px;background:transparent;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);transition:border var(--transition), color var(--transition)}
+
+    .main{position:relative;background:transparent;border-radius:12px;overflow:visible;display:block;height:64vh;min-height:420px;}
+    .map{
+      width:100%;height:100%;border-radius:12px;
+      background:linear-gradient(180deg,var(--map-grad-from),var(--map-grad-to));
+      box-shadow:var(--shadow-strong), inset 0 1px 0 rgba(0,0,0,0.02);
+      display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700;font-size:18px;padding:12px;text-align:center;border:1px dashed var(--border);
+      transition:background var(--transition), color var(--transition);
+    }
+
+    /* BOTTOM: siempre columna (promo BELOW) */
+    .bottom-bar{
+      position:absolute;
+      left:12px;
+      right:12px;
+      bottom:12px;
+      z-index:40;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      pointer-events:auto;
+      flex-direction:column; /* <- siempre columna: botones arriba, promo abajo */
+      padding:10px;
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      background:transparent;
+      border-radius:14px;
+    }
+
+    .action-row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      width:100%;
+      justify-content:flex-end;
+      flex-wrap:wrap; /* permite salto de línea si hace falta */
+      padding-bottom:4px;
+    }
+
+    .action-btn{
+      min-width:56px;
+      height:56px;
+      border-radius:12px;
+      background:var(--card);
+      border:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      font-size:12px;
+      padding:6px;
+      box-shadow:var(--shadow-soft);
+      color:var(--accent);
+      flex-shrink:0;
+      margin-bottom:6px;
+    }
+    .action-btn small{color:var(--muted);font-size:10px;margin-top:4px;display:block}
+
+    .reserve-btn{
+      padding:8px 12px;border-radius:12px;background:var(--accent);color:var(--logo-text);font-weight:700;border:none;box-shadow:var(--shadow-strong);flex-shrink:0;
+    }
+
+    .promo{
+      width:100%; /* full width so it stays under buttons */
+      background:var(--card);
+      border-radius:12px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow-strong);
+      color:var(--accent);
+      font-size:13px;
+      margin-top:6px;
+    }
+    .promo h4{margin:0 0 6px 0;font-size:14px}
+    .promo p{margin:0;color:var(--muted);font-size:12px}
+
+    .ownerBtn{background:transparent;border:1px solid var(--border);padding:8px;border-radius:10px;color:var(--accent);transition:border var(--transition), color var(--transition)}
+    .themeToggle{background:transparent;border:1px solid var(--border);padding:8px;border-radius:10px;color:var(--accent);display:flex;align-items:center;gap:6px;cursor:pointer;transition:all var(--transition)}
+    .themeToggle .icon{font-size:16px}
+
+    .modal{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,0.45);display:none;align-items:flex-end;padding:16px;z-index:60}
+    .modal.open{display:flex}
+    .sheet{background:var(--card);border-radius:16px;padding:12px;width:100%;max-width:420px;color:var(--accent);border:1px solid var(--border);transition:background var(--transition), color var(--transition)}
+
+    /* NOTE: no hay override para pantallas grandes; promo se mantiene debajo siempre */
+    @media(min-width:680px){
+      .wrap{margin-top:24px;box-shadow:0 20px 60px rgba(0,0,0,0.06);border-radius:18px}
+      .main{height:72vh;min-height:540px}
+      /* mantengo layout columna: promo sigue debajo */
+      .action-row{justify-content:flex-end;flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="appWrap">
+    <header style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="logo">CU</div>
+        <div class="brand">
+          <div class="title">Clean Up©</div>
+          <div class="subtitle">¿Dónde vas a lavar hoy?</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px">
+        <button id="ownerBtn" class="ownerBtn" title="Soy dueño">Soy dueño</button>
+        <button id="themeToggle" class="themeToggle" aria-pressed="false" title="Cambiar tema">
+          <span class="icon" id="themeIcon">🌙</span><small id="themeLabel" style="color:var(--muted);font-size:12px">Oscuro</small>
+        </button>
+      </div>
+    </header>
+
+    <div class="topbar">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" style="flex-shrink:0"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        <input id="searchInput" placeholder="Buscar barrio, dirección o tipo..." />
+      </div>
+      <div class="hamb" title="Menú">☰</div>
+    </div>
+
+    <main class="main" id="mainArea">
+      <div class="map" id="mapPlaceholder">
+        MAPA (aquí se incrusta Google Maps / Mapbox) — arrastra o toca un punto para ver espacio
+      </div>
+
+      <!-- BOTTOM: botones arriba, promo SIEMPRE debajo -->
+      <div class="bottom-bar" id="bottomBar">
+        <div class="action-row" id="actionRow">
+          <div class="action-btn" data-filter="near" title="Más cerca">
+            <div>🔍</div><small>Más cerca</small>
+          </div>
+          <div class="action-btn" data-filter="max-load" title="Mín. prendas">
+            <div>🧺</div><small>Mín. prendas</small>
+          </div>
+          <div class="action-btn" data-filter="people" title="Personas">
+            <div>👥</div><small>Personas</small>
+          </div>
+          <div class="action-btn" id="profileBtn" title="Perfil">
+            <div>👤</div><small>Perfil</small>
+          </div>
+
+          <button class="reserve-btn" id="quickReserve">Reservar</button>
+        </div>
+
+        <div class="promo" id="promoCard">
+          <h4>Promoción</h4>
+          <p>20% en la primera carga. Usa: PRIMERO20</p>
+        </div>
+      </div>
+    </main>
+
+    <footer style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <div style="font-size:12px;color:var(--muted)">Clean Up © 2025</div>
+      <div style="font-size:12px;color:var(--muted)">Prototipo</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalContent"></div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="modalClose" class="btn" style="background:transparent;border:1px solid var(--border);color:var(--accent);padding:10px;border-radius:10px">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* --- Datos de ejemplo --- */
+const sampleSpaces = [
+  {id:1,name:"Lavandería Pepito",addr:"Cll 45 #12-34",lat:4.60971,lon:-74.08175,price:5,rating:4.6,hasDry:true},
+  {id:2,name:"Lavado Exprés La 72",addr:"Av. 72 #21-19",lat:4.668,lon:-74.056,price:4,rating:4.3,hasDry:false},
+  {id:3,name:"Wash&Go",addr:"Crr 7 #85-34",lat:4.678,lon:-74.043,price:6,rating:4.8,hasDry:true},
+  {id:4,name:"Lavaseco Central",addr:"Plaza Mayor",lat:4.612,lon:-74.070,price:7,rating:4.9,hasDry:true}
+];
+
+let spaces = JSON.parse(localStorage.getItem("clean_spaces")) || sampleSpaces;
+let bookings = JSON.parse(localStorage.getItem("clean_bookings")) || [];
+let userPos = null;
+
+/* refs */
+const actionRow = document.getElementById("actionRow");
+const mapPlaceholder = document.getElementById("mapPlaceholder");
+const searchInput = document.getElementById("searchInput");
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+const modalClose = document.getElementById("modalClose");
+const ownerBtn = document.getElementById("ownerBtn");
+const promoCard = document.getElementById("promoCard");
+const quickReserve = document.getElementById("quickReserve");
+
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeLabel = document.getElementById("themeLabel");
+const rootEl = document.documentElement;
+
+/* --- Theme handling --- */
+const THEME_KEY = "cleanup_theme";
+function applyTheme(theme){
+  if(theme === "dark"){
+    rootEl.classList.add("dark");
+    themeIcon.textContent = "🌙";
+    themeLabel.textContent = "Oscuro";
+    themeToggle.setAttribute("aria-pressed","true");
+  } else {
+    rootEl.classList.remove("dark");
+    themeIcon.textContent = "☀️";
+    themeLabel.textContent = "Claro";
+    themeToggle.setAttribute("aria-pressed","false");
+  }
+  localStorage.setItem(THEME_KEY, theme);
+}
+(function initTheme(){
+  const saved = localStorage.getItem(THEME_KEY);
+  if(saved){ applyTheme(saved); return; }
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? "dark" : "light");
+})();
+themeToggle.addEventListener("click", ()=> {
+  const current = rootEl.classList.contains("dark") ? "dark" : "light";
+  applyTheme(current === "dark" ? "light" : "dark");
+});
+
+/* --- UI behaviours --- */
+mapPlaceholder.addEventListener("click", ()=> openListModal(searchInput.value));
+
+function openListModal(filter=""){
+  const withDist = spaces.map(s=>({...s,dist:userPos? haversine(userPos.lat,userPos.lon,s.lat,s.lon):Infinity}));
+  const q = (filter||"").toLowerCase().trim();
+  const filtered = withDist.filter(s=> !q || (s.name+s.addr).toLowerCase().includes(q));
+  filtered.sort((a,b)=> (isFinite(a.dist) && isFinite(b.dist)) ? a.dist - b.dist : b.rating - a.rating);
+  if(filtered.length===0){
+    modalContent.innerHTML = `<h3 id="modalTitle">Resultados</h3><p style="color:var(--muted)">No encontramos espacios.</p>`;
+  } else {
+    modalContent.innerHTML = `<h3 id="modalTitle">Resultados</h3>` + filtered.map(s=>`
+      <div style="padding:8px;border-radius:8px;background:var(--card);margin-top:8px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border)">
+        <div style="flex:1">
+          <div style="font-weight:700;color:var(--accent)">${s.name}</div>
+          <div style="font-size:12px;color:var(--muted)">${s.addr} · ${s.hasDry? 'secadora':''}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:800;color:var(--accent)">$${s.price}</div>
+          <button style="margin-top:8px" class="btn-small" data-id="${s.id}" onclick="openBookingById(${s.id})">Reservar</button>
+        </div>
+      </div>
+    `).join("");
+  }
+  modal.classList.add("open");
+}
+
+function openBookingById(id){
+  const s = spaces.find(x=>x.id===id);
+  if(!s) return;
+  openBooking(s);
+}
+
+function openBooking(space){
+  modalContent.innerHTML = `
+    <h3 id="modalTitle" style="color:var(--accent)">${space.name}</h3>
+    <p style="color:var(--muted)">${space.addr}</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div style="flex:1">
+        <label style="font-size:13px;color:var(--muted)">Fecha</label>
+        <input id="bDate" type="date" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)" />
+      </div>
+      <div style="width:120px">
+        <label style="font-size:13px;color:var(--muted)">Hora</label>
+        <input id="bTime" type="time" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--accent)" />
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <button id="confirmBook" class="btn">Confirmar reserva</button>
+    </div>
+  `;
+  modal.classList.add("open");
+  document.getElementById("confirmBook").addEventListener("click", ()=>{
+    const date = document.getElementById("bDate").value;
+    const time = document.getElementById("bTime").value;
+    if(!date || !time){ alert("Selecciona fecha y hora."); return; }
+    const booking = {id:Date.now(),spaceId:space.id,spaceName:space.name,date,time,createdAt:new Date().toISOString()};
+    bookings.push(booking);
+    localStorage.setItem("clean_bookings",JSON.stringify(bookings));
+    alert("Reserva confirmada ✔️");
+    modal.classList.remove("open");
+  });
+}
+
+/* action row */
+actionRow.querySelectorAll('.action-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const f = btn.getAttribute('data-filter');
+    if(f === 'near'){ tryGetLocationAndRender(); }
+    else if(f === 'max-load'){ alert('Filtro: mostrar espacios con mayor capacidad (prototipo)'); openListModal(''); }
+    else if(f === 'people'){ alert('Filtro: filtrar por personas / disponibilidad (prototipo)'); openListModal(''); }
+    else if(btn.id === 'profileBtn'){ alert('Abrir perfil (no implementado en prototipo).'); }
+  });
+});
+
+quickReserve.addEventListener('click', ()=> openBooking(spaces[0]));
+
+modalClose.addEventListener('click', ()=> modal.classList.remove('open'));
+modal.addEventListener('click',(ev)=> { if(ev.target===modal) modal.classList.remove('open'); });
+
+ownerBtn.addEventListener('click', ()=>{
+  const ownerSpaces = spaces;
+  const html = `<h3 style="color:var(--accent)">Panel de dueños</h3>` + ownerSpaces.map(s=>`
+    <div style="padding:8px;border-radius:8px;background:var(--card);margin-top:8px;border:1px solid var(--border)">
+      <div style="font-weight:700;color:var(--accent)">${s.name}</div>
+      <div style="font-size:12px;color:var(--muted)">${s.addr} · $${s.price}</div>
+      <div style="margin-top:8px">
+        <button onclick="showReservations(${s.id})" class="btn" style="padding:8px 10px;border-radius:8px">Ver reservas</button>
+      </div>
+    </div>
+  `).join('');
+  modalContent.innerHTML = html;
+  modal.classList.add('open');
+});
+
+function showReservations(spaceId){
+  const res = bookings.filter(b=>b.spaceId===spaceId);
+  modalContent.innerHTML = `<h3 style="color:var(--accent)">Reservas</h3>` + (res.length===0? `<p style="color:var(--muted)">No hay reservas.</p>` : res.map(r=>`<div style="padding:8px;border-radius:8px;background:var(--card);margin-top:8px;border:1px solid var(--border)">
+    <div style="font-weight:700;color:var(--accent)">${r.spaceName}</div><div style="font-size:12px;color:var(--muted)">${r.date} · ${r.time}</div></div>`).join(''));
+}
+
+function tryGetLocationAndRender(){
+  if(!navigator.geolocation){ alert("Geolocalización no disponible."); return; }
+  navigator.geolocation.getCurrentPosition((p)=>{
+    userPos = {lat:p.coords.latitude, lon:p.coords.longitude};
+    alert("Ubicación guardada (prototipo). Al abrir resultados, verás distancias.");
+    openListModal(searchInput.value);
+  }, (err)=> alert("Error al obtener ubicación: "+err.message), {enableHighAccuracy:true,timeout:10000});
+}
+
+function deg2rad(deg){return deg*Math.PI/180}
+function haversine(lat1,lon1,lat2,lon2){
+  const R = 6371;
+  const dLat = deg2rad(lat2-lat1);
+  const dLon = deg2rad(lon2-lon1);
+  const a = Math.sin(dLat/2)**2 + Math.cos(deg2rad(lat1))*Math.cos(deg2rad(lat2))*Math.sin(dLon/2)**2;
+  const c = 2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  return R*c;
+}
+
+window.openBookingById = openBookingById;
+window.showReservations = showReservations;
+
+searchInput.addEventListener('input', ()=> {/* user taps mapa to see results */});
+</script>
+</body>
+</html>
